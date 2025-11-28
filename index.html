@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniDrip</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Optional Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- ==== NAVBAR ==== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">AniDrip</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Categories</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+        <div class="d-flex">
+          <button id="openCartBtn" class="btn btn-outline-light me-2">
+            <i class="bi bi-cart"></i>
+          </button>
+          <button class="btn btn-light text-dark">Login</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- === CART SIDEBAR === -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header d-flex justify-content-between align-items-center px-3 py-2">
+      <h5 class="mb-0">Your Cart</h5>
+      <button id="closeCart" class="btn-close btn-close-white"></button>
+    </div>
+    <ul class="list-group list-group-flush" id="cartItems"></ul>
+    <div class="p-3 text-end">
+      <strong>Total: ₦<span id="cartTotal">0</span></strong>
+    </div>
+  </div>
+
+  <!-- ==== HERO SECTION ==== -->
+  <section class="hero-section d-flex align-items-center justify-content-center text-white text-center">
+    <div class="hero-overlay"></div>
+    <div class="hero-content position-relative z-1">
+      <h1 data-aos="fade-down" class="display-4 fw-bold animated-heading">
+        Drip From Your Favorite Shows
+      </h1>
+      <p class="lead fw-semibold text-white-emphasis mt-3 mb-2">
+        🔥 Limited Drops • 💯 Verified Quality • 🌍 Worldwide Shipping
+      </p>
+      <a href="#" class="btn btn-purple mt-4 me-2">Shop Now</a>
+      <a href="#collections" class="btn btn-outline-purple mt-4">Explore Collections</a>
+
+      <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+        <span class="badge bg-purple text-light px-3 py-2 rounded-pill">Free Shipping</span>
+        <span class="badge bg-purple text-light px-3 py-2 rounded-pill">100% Original</span>
+        <span class="badge bg-purple text-light px-3 py-2 rounded-pill">Over 10k Fans</span>
+      </div>
+
+      <p class="small text-light mt-3">
+        ⭐ Trusted by anime lovers worldwide
+      </p>
+    </div>
+  </section>
+
+  <!-- ==== FEATURED PRODUCTS SECTION ==== -->
+  <section class="products-section py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">Featured Products</h2>
+      <!-- ==== CATEGORY FILTER ==== -->
+      <div class="category-filter d-flex justify-content-center flex-wrap gap-3 mb-5">
+        <button class="btn btn-outline-purple active">All</button>
+        <button class="btn btn-outline-purple">Hoodies</button>
+        <button class="btn btn-outline-purple">T-Shirts</button>
+        <button class="btn btn-outline-purple">Stickers</button>
+        <button class="btn btn-outline-purple">Posters</button>
+        <button class="btn btn-outline-purple">Accessories</button>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product1.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+        
+            <div class="card-body">
+              <h5 class="card-title">Uzumaki Hoodie</h5>
+              <p class="card-text">₦8,500</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product2.jpg" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+        
+            <div class="card-body">
+              <h5 class="card-title">Gojo Keychain</h5>
+              <p class="card-text">₦2, 000</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product3.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h5 class="card-title">Anime Poster Pack</h5>
+              <p class="card-text">₦3,500</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product5.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+        
+            <div class="card-body">
+              <h5 class="card-title">Sticker Pack - Senpai Edition</h5>
+              <p class="card-text">₦1,500</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 5 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <div class="product-badge">NEW</div>
+            <img src="images/product6.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+        
+            <div class="card-body">
+              <h5 class="card-title">Wall Scroll - Demon Slayer</h5>
+              <p class="card-text">₦6, 000</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 6 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product7.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+            
+            <div class="card-body">
+              <h5 class="card-title">Anime Totebag</h5>
+              <p class="card-text">₦3,000</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 7 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product8.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h5 class="card-title">Poster Bundle - 4 in 1</h5>
+              <p class="card-text">₦5,500</p>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Product 8 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="product-card h-100 card text-white position-relative overflow-hidden" data-aos="fade-up">
+            <img src="images/product9.png" class="card-img-top" alt="Product 1" />
+        
+            <!-- Hover Overlay (Desktop only) -->
+            <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+              <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+              <div class="d-flex gap-2">
+                <div class="quantity-wrapper d-flex align-items-center justify-content-center gap-2">
+                  <input type="number" class="form-control quantity-input text-center" value="1" min="1" style="width: 60px;">
+                </div>
+                <a href="#" class="btn btn-purple add-to-cart">Add to Cart</a>
+              </div>
+            </div>
+        
+            <div class="card-body">
+              <h5 class="card-title">Phone Case - Itachi Eyes</h5>
+              <p class="card-text">₦2,200</p>
+            </div>
+          </div>
+        </div>       
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== BESTSELLERS SECTION ==== -->
+  <section data-aos="fade-up" class="bestsellers-section py-5">
+    <div class="container">
+      <h2 class="section-title text-dark mb-4">🔥 Bestsellers This Week</h2>
+
+      <div id="bestsellerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000"
+        data-bs-pause="hover">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="d-flex justify-content-center gap-4">
+              <!-- Bestseller 1 -->
+              <div class="product-card bestseller-card card text-white flex-shrink-0 pt-3" style="width: 240px">
+                <img src="images/best1.png" class="card-img-top" alt="Bestseller 1" />
+                <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+                  <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+                  <a href="#" class="btn btn-purple">Add to Cart</a>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title title">Gojo Tee – White Edition</h6>
+                  <p class="card-text">₦7,000</p>
+                </div>
+              </div>
+
+              <!-- Bestseller 2 -->
+              <div class="product-card bestseller-card card text-white flex-shrink-0 pt-3" style="width: 240px">
+                <img src="images/best2.png" class="card-img-top" alt="Bestseller 2" />
+                <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+                  <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+                  <a href="#" class="btn btn-purple">Add to Cart</a>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title title">Anime Sticker Bomb Pack</h6>
+                  <p class="card-text">₦2,200</p>
+                </div>
+              </div>
+
+              <!-- Bestseller 3 -->
+              <div class="product-card bestseller-card card text-white flex-shrink-0 pt-3" style="width: 240px">
+                <img src="images/best3.png" class="card-img-top" alt="Bestseller 3" />
+                <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+                  <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+                  <a href="#" class="btn btn-purple">Add to Cart</a>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title title">Uchiha Hoodie</h6>
+                  <p class="card-text">₦9,500</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Item 2 -->
+          <div class="carousel-item">
+            <div class="d-flex justify-content-center gap-4">
+              <div class="product-card bestseller-card card text-white flex-shrink-0 pt-3" style="width: 240px">
+                <img src="images/best3.png" class="card-img-top" alt="Bestseller 3" />
+                <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+                  <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+                  <a href="#" class="btn btn-purple">Add to Cart</a>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title title">Uchiha Hoodie</h6>
+                  <p class="card-text">₦9,500</p>
+                </div>
+              </div>
+
+              <div class="product-card bestseller-card card text-white flex-shrink-0 pt-3" style="width: 240px">
+                <img src="images/best3.png" class="card-img-top" alt="Bestseller 3" />
+                <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+                  <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+                  <a href="#" class="btn btn-purple">Add to Cart</a>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title title">Uchiha Hoodie</h6>
+                  <p class="card-text">₦9,500</p>
+                </div>
+              </div>
+
+              <div class="product-card bestseller-card card text-white flex-shrink-0 pt-3" style="width: 240px">
+                <img src="images/best3.png" class="card-img-top" alt="Bestseller 3" />
+                <div class="product-overlay d-flex flex-column justify-content-center align-items-center">
+                  <a href="#" class="btn btn-outline-light mb-2">Quick View</a>
+                  <a href="#" class="btn btn-purple">Add to Cart</a>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title title">Uchiha Hoodie</h6>
+                  <p class="card-text">₦9,500</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#bestsellerCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#bestsellerCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== TESTIMONIALS SECTION ==== -->
+  <section class="testimonials-section py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">What Our Customers Say</h2>
+      <div class="row g-4">
+        <!-- Testimonial 1 -->
+        <div class="col-md-4">
+          <div class="testimonial-box p-4 rounded-4 text-white">
+            <p class="mb-3">
+              “I got the Itachi hoodie and OMG 🔥 it’s so comfy and clean!
+              Definitely buying again.”
+            </p>
+            <div class="d-flex align-items-center">
+              <img src="images/user1.jpg" class="testimonial-img me-3" alt="User 1" />
+              <div>
+                <strong>Chioma D.</strong><br />
+                <small>Lagos, NG</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="col-md-4">
+          <div class="testimonial-box p-4 rounded-4 text-white">
+            <p class="mb-3">
+              “Super fast delivery and the sticker pack made my laptop look
+              soooo cool.”
+            </p>
+            <div class="d-flex align-items-center">
+              <img src="images/user2.jpg" class="testimonial-img me-3" alt="User 2" />
+              <div>
+                <strong>Cassiel A.</strong><br />
+                <small>Florence, IT</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="col-md-4">
+          <div class="testimonial-box p-4 rounded-4 text-white">
+            <p class="mb-3">
+              “The Gojo tee is exactly like the pic, and the material is mad
+              soft!”
+            </p>
+            <div class="d-flex align-items-center">
+              <img src="images/user3.jpg" class="testimonial-img me-3" alt="User 3" />
+              <div>
+                <strong>Davina R.</strong><br />
+                <small>Los Angeles, USA</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="merch-section my-5 rounded-corner container py-5 text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Text Column -->
+        <div class="col-lg-5 mb-4 mb-lg-0">
+          <h2 class="display-5 fw-bold">
+            Get Merch That Matches Your Favorite Characters
+          </h2>
+          <p class="lead mt-3">
+            From hoodies to posters, show your anime pride with our handpicked
+            collections that speak your vibe.
+          </p>
+          <a href="#collections" class="btn btn-purple mt-3">Explore Now</a>
+        </div>
+
+        <!-- Image Grid Column -->
+        <div id="merchCarousel" class="carousel slide col-lg-7" data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row g-2">
+                <div class="col-6">
+                  <img src="images/merch1.png" class="img-fluid rounded-3" alt="Anime Merch 1" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch2.png" class="img-fluid rounded-3" alt="Anime Merch 2" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch2.png" class="img-fluid rounded-3" alt="Anime Merch 3" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch1.png" class="img-fluid rounded-3" alt="Anime Merch 4" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2-->
+            <div class="carousel-item">
+              <div class="row g-2">
+                <div class="col-6">
+                  <img src="images/merch1.png" class="img-fluid rounded-3" alt="Anime Merch 1" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch2.png" class="img-fluid rounded-3" alt="Anime Merch 2" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch2.png" class="img-fluid rounded-3" alt="Anime Merch 3" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch1.png" class="img-fluid rounded-3" alt="Anime Merch 4" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <div class="row g-2">
+                <div class="col-6">
+                  <img src="images/merch1.png" class="img-fluid rounded-3" alt="Anime Merch 1" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch2.png" class="img-fluid rounded-3" alt="Anime Merch 2" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch2.png" class="img-fluid rounded-3" alt="Anime Merch 3" />
+                </div>
+                <div class="col-6">
+                  <img src="images/merch1.png" class="img-fluid rounded-3" alt="Anime Merch 4" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#merchCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#merchCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== WHY SHOP WITH US ==== -->
+  <section class="why-us-section py-5">
+    <div class="container text-center">
+      <h2 class="section-title mb-4">Why Shop With AniDrip?</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="why-box p-4 rounded-4 text-white">
+            <i class="bi bi-truck fs-1 mb-3"></i>
+            <h5>Fast Shipping</h5>
+            <p>Nationwide delivery within 3-5 days, no stress.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="why-box p-4 rounded-4 text-white">
+            <i class="bi bi-shield-lock fs-1 mb-3"></i>
+            <h5>Secure Checkout</h5>
+            <p>
+              Paystack & Flutterwave certified. Your data is safe with us.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="why-box p-4 rounded-4 text-white">
+            <i class="bi bi-emoji-heart-eyes fs-1 mb-3"></i>
+            <h5>Built for Fans</h5>
+            <p>
+              We love anime as much as you do — every item is picked with
+              care.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-aos="zoom-in" class="before-footer py-5 text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Text Column -->
+        <div class="col-lg-5 mb-4 mb-lg-0">
+          <h2 class="display-5 fw-bold text-white">
+            Something Big is Coming...
+          </h2>
+          <p class="text-light">Stay tuned for our next iconic drop 🔥</p>
+          <a href="#newsletter" class="btn btn-outline-purple mt-3">Notify Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-section pt-5 pb-4 text-white">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Brand -->
+        <div class="col-md-4">
+          <h4 class="fw-bold text-purple">AniDrip</h4>
+          <p class="text-light-emphasis">
+            Anime-inspired streetwear and accessories.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-2">
+          <h6 class="text-purple fw-semibold mb-3">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="#home" class="footer-link">Home</a></li>
+            <li>
+              <a href="#collections" class="footer-link">Collections</a>
+            </li>
+            <li>
+              <a href="#bestsellers" class="footer-link">Best Sellers</a>
+            </li>
+            <li><a href="#about" class="footer-link">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="col-md-3">
+          <h6 class="text-purple fw-semibold mb-3">Customer Service</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="footer-link">FAQs</a></li>
+            <li><a href="#" class="footer-link">Shipping & Returns</a></li>
+            <li><a href="#" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Socials -->
+        <div class="col-md-3">
+          <h6 class="text-purple fw-semibold mb-3">Follow Us</h6>
+          <div class="d-flex gap-3">
+            <a href="#" data-aos="fade-up" class="footer-icon"><i class="bi bi-instagram"></i></a>
+            <a href="#" data-aos="fade-up" class="footer-icon"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" data-aos="fade-up" class="footer-icon"><i class="bi bi-facebook"></i></a>
+            <a href="#" data-aos="fade-up" class="footer-icon"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="text-secondary mt-5" />
+
+      <div class="text-center small text-light-emphasis">
+        &copy; 2025 AniDrip. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: false,
+    });
+  </script>
+</body>
+
+</html>
